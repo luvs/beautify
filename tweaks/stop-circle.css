@@ -1,0 +1,37 @@
+/*
+ * Stop button: the same circle as the send button (send-arrow), with a small
+ * rounded square inside, as in Codex.
+ *
+ * bb paints Stop `bg-secondary`; this repaints it with the send button's
+ * theme colors (`--foreground` circle, `--background` square), so the two
+ * read as one control that changes state.
+ *
+ * Coupled to bb's composer markup (checked on bb 0.50.1), not to a public API:
+ *   [data-promptbox-submit-group]          the group holding send or Stop
+ *   button[data-promptbox-submit-action]   the button in it
+ *   svg[data-icon="Square"]                Stop's icon
+ * The voice recorder's "Stop and add to draft" also draws a Square but is not
+ * a submit action, so it keeps bb's look. If bb renames any of these, the
+ * selectors stop matching and bb's own Stop shows again; nothing breaks.
+ */
+
+[data-promptbox-submit-group]
+  > button[data-promptbox-submit-action]:has(> svg[data-icon="Square"]) {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+[data-promptbox-submit-group]
+  > button[data-promptbox-submit-action]:has(> svg[data-icon="Square"]):hover {
+  background-color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+
+[data-promptbox-submit-group]
+  > button[data-promptbox-submit-action]
+  > svg[data-icon="Square"] {
+  width: 0.75rem;
+  height: 0.75rem;
+}
