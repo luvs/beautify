@@ -1,0 +1,29 @@
+# Beautify
+
+Cosmetic tweaks to the bb interface. No settings: install it and the tweaks are on; disable the plugin and bb looks as before.
+
+## Tweaks
+
+| Tweak | What changes |
+| --- | --- |
+| Send arrow (`tweaks/send-arrow.*`) | The composer's send button is a circle with a thin ↑, as in Codex, in place of bb's ↵ square. Colors stay bb's (`bg-foreground` / `text-background`), so it follows the light and dark theme. The "Send options" chevron bb shows beside it slides out on hover or keyboard focus. |
+
+## How it works
+
+Each tweak is a content script plus a stylesheet under `tweaks/`, switched on in `app.tsx`. A content script is bb's supported place to restyle existing app DOM: while it is mounted, bb keeps the plugin's imported CSS loaded. A tweak that is pure CSS has an empty `mount`.
+
+The CSS targets bb's own markup, which is not a public API. Each stylesheet names the attributes it relies on and the bb version it was checked on. If bb renames them, the selectors stop matching and bb's original look comes back; nothing breaks.
+
+## Adding a tweak
+
+1. Add `tweaks/<name>.ts` exporting a `PluginContentScriptRegistration` with a unique `id`, and import its `tweaks/<name>.css` there.
+2. Add it to the `tweaks` list in `app.tsx`.
+3. A tweak that creates DOM, listeners or timers removes them in the disposer `mount` returns.
+
+## Develop
+
+```sh
+npm ci
+bb plugin install .
+bb plugin dev   # rebuilds and reloads on every change
+```
