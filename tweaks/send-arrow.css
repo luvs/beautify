@@ -42,13 +42,59 @@ button[data-promptbox-submit-action]:has(> svg[data-icon="CornerDownLeft"])::bef
 }
 
 /*
- * bb widens the group with a "Send options" chevron whenever the draft can be
- * sent, which turns the circle into a pill. Keep the circle at rest and slide
- * the chevron out on hover or keyboard focus; bb already animates its width.
+ * bb widens the group with a "Send options" chevron whenever the draft has
+ * text, which turns the circle into a pill. Instead the group loses its fill,
+ * the circle paints its own, and the chevron sits to the circle's left as a
+ * small muted glyph with no background. The submit group is right-aligned,
+ * so the chevron's width opens leftward and the circle never moves or
+ * resizes, on hover or otherwise. The chevron keeps its place after the
+ * circle in the DOM, so Tab still reaches it right after send.
+ *
+ * bb forces the group's buttons to `!bg-transparent !text-inherit` from a
+ * cascade layer, and a layered !important beats any unlayered rule here. So
+ * the circle is filled with background-image, which bb leaves alone, and the
+ * chevron's color is set on its svg rather than on the button.
  */
 [data-promptbox-send-menu]:has(
     button[data-promptbox-submit-action] > svg[data-icon="CornerDownLeft"]
-  ):not(:hover, :focus-within)
-  > button[aria-haspopup="menu"]:not([data-state="open"]) {
-  width: 0;
+  ) {
+  background-color: transparent;
+}
+
+[data-promptbox-send-menu]
+  button[data-promptbox-submit-action]:has(> svg[data-icon="CornerDownLeft"]) {
+  --beautify-send-fill: var(--foreground);
+  border-radius: 9999px;
+  background-image: linear-gradient(var(--beautify-send-fill), var(--beautify-send-fill));
+}
+
+[data-promptbox-send-menu]
+  button[data-promptbox-submit-action]:has(> svg[data-icon="CornerDownLeft"]):hover {
+  --beautify-send-fill: color-mix(in oklab, var(--foreground) 85%, var(--background));
+}
+
+[data-promptbox-send-menu]:has(
+    button[data-promptbox-submit-action] > svg[data-icon="CornerDownLeft"]
+  )
+  > button[aria-haspopup="menu"] {
+  order: -1;
+  border-radius: 9999px;
+}
+
+/* bb fades the icon until the group is hovered; keep it steady and muted. */
+[data-promptbox-send-menu]:has(
+    button[data-promptbox-submit-action] > svg[data-icon="CornerDownLeft"]
+  )
+  > button[aria-haspopup="menu"]
+  > svg {
+  opacity: 1;
+  color: var(--muted-foreground);
+}
+
+[data-promptbox-send-menu]:has(
+    button[data-promptbox-submit-action] > svg[data-icon="CornerDownLeft"]
+  )
+  > button[aria-haspopup="menu"]:is(:hover, :focus-visible, [data-state="open"])
+  > svg {
+  color: var(--foreground);
 }

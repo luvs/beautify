@@ -6,7 +6,7 @@ Cosmetic tweaks to the bb interface. No settings: install it and the tweaks are 
 
 | Tweak | What changes |
 | --- | --- |
-| Send arrow (`tweaks/send-arrow.*`) | The composer's send button is a circle with a thin ↑, as in Codex, in place of bb's ↵ square. Colors stay bb's (`bg-foreground` / `text-background`), so it follows the light and dark theme. The "Send options" chevron bb shows beside it slides out on hover or keyboard focus. |
+| Send arrow (`tweaks/send-arrow.*`) | The composer's send button is a circle with a thin ↑, as in Codex, in place of bb's ↵ square. Colors stay bb's (`bg-foreground` / `text-background`), so it follows the light and dark theme. When the draft has text, bb's "Send options" chevron shows to the circle's left as a small muted glyph with no background; the circle itself never moves or resizes. |
 | Stop circle (`tweaks/stop-circle.*`) | While an agent runs, the Stop button is the same circle as send, with a small rounded square inside, as in Codex, in place of bb's light-grey rounded square. |
 
 ## How it works
