@@ -1,0 +1,29 @@
+/*
+ * Bigger text: in the main area (the chat beside the sidebar) the xs, sm and
+ * base type sizes are one pixel larger. The sidebar, popovers and dialogs
+ * (portaled outside main) and the mobile layout keep bb's sizes.
+ *
+ * Tailwind's `text-xs` / `text-sm` / `text-base` read these variables, so
+ * redefining them on main resizes everything inside it. bb declares them on
+ * `:root` in `@layer theme`; a declaration on main itself wins over the
+ * inherited value, whatever the active theme, so no extra specificity is
+ * needed. bb's mobile layout ((width <= 767px) and (pointer: coarse)) sets its
+ * own larger sizes on `:root`, and this rule stays out of it.
+ *
+ * Coupled to bb's markup (checked on bb 0.50.1), not to a public API:
+ *   main                                    the app's main area (<main data-sidebar="inset">)
+ *   --text-{xs,sm,base}[--line-height]       Tailwind type-scale variables on :root
+ * If bb renames these, nothing matches and bb's own sizes come back; nothing
+ * breaks.
+ */
+
+@media not ((width <= 767px) and (pointer: coarse)) {
+  main {
+    --text-xs: 0.8125rem; /* 13px, bb: 12px */
+    --text-xs--line-height: 1.125rem;
+    --text-sm: 0.875rem; /* 14px, bb: 13px */
+    --text-sm--line-height: 1.25rem;
+    --text-base: 1rem; /* 16px, bb: 15px */
+    --text-base--line-height: 1.5rem;
+  }
+}
